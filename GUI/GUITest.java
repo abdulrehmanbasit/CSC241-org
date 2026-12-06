@@ -21,8 +21,23 @@ public class GUITest extends Application{
 		TextField name=new TextField();
 		layout.add(name,1,0);
 
+
+		Label emailLabel=new Label("Email");
+		layout.add(emailLabel,0,1);
+		layout.setHgap(20);
+
+		TextField email=new TextField();
+		layout.add(email,1,1);
+	
+		Label regnoLabel=new Label("Reg.NO");
+		layout.add(regnoLabel,0,2);
+		layout.setHgap(20);
+
+		TextField regno=new TextField();
+		layout.add(regno,1,2);
+
 		stage.setScene(scene);
-		stage.setTitle("GUI Demo");
+		stage.setTitle("GUI Test");
 		stage.show();
 		
 
