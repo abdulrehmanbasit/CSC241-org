@@ -23,11 +23,7 @@ import javafx.stage.Stage;
 
 import java.util.Optional;
 
-/**
- * BusTrackerGUI is the JavaFX frontend.
- * Form 1: Input Form   Form 2: Output Form   Form 3: Error popup
- * It only talks to BusManager (never to the file directly).
- */
+
 public class BusTrackerGUI extends Application {
 
     private BusManager manager = new BusManager();
@@ -36,7 +32,6 @@ public class BusTrackerGUI extends Application {
     private Scene inputScene;
     private Scene outputScene;
 
-    // Input form controls
     private TextField regField;
     private TextField nameField;
     private TextField phoneField;
@@ -45,7 +40,6 @@ public class BusTrackerGUI extends Application {
     private ComboBox<String> statusBox;
     private Label messageLabel;
 
-    // Output form control
     private TableView<Bus> table;
 
     @Override
@@ -56,7 +50,6 @@ public class BusTrackerGUI extends Application {
         inputScene = createInputScene();
         outputScene = createOutputScene();
 
-        // Load saved records; if this fails, show the Error Form
         try {
             manager.loadFromFile();
         } catch (BusException e) {
@@ -67,9 +60,6 @@ public class BusTrackerGUI extends Application {
         primaryStage.show();
     }
 
-    // =====================================================
-    // FORM 1: INPUT FORM
-    // =====================================================
     private Scene createInputScene() {
         Label title = new Label("Add New Bus");
         title.setFont(Font.font("Arial", FontWeight.BOLD, 20));
@@ -87,7 +77,6 @@ public class BusTrackerGUI extends Application {
         statusBox.getItems().addAll("On Time", "Delayed", "Arrived");
         statusBox.setValue("On Time");
 
-        // Labels and fields arranged in a grid
         GridPane grid = new GridPane();
         grid.setHgap(10);
         grid.setVgap(10);
@@ -108,7 +97,6 @@ public class BusTrackerGUI extends Application {
         Button viewButton = new Button("View Records");
         Button clearButton = new Button("Clear Fields");
 
-        // Each button runs one method when clicked
         addButton.setOnAction(e -> handleAddBus());
         viewButton.setOnAction(e -> showOutputForm());
         clearButton.setOnAction(e -> clearFields());
@@ -147,16 +135,12 @@ public class BusTrackerGUI extends Application {
         messageLabel.setText("");
     }
 
-    // =====================================================
-    // FORM 2: OUTPUT FORM
-    // =====================================================
     private Scene createOutputScene() {
         Label title = new Label("Registered Buses");
         title.setFont(Font.font("Arial", FontWeight.BOLD, 20));
 
         table = new TableView<Bus>();
 
-        // Each column takes a Bus and returns the text to display
         TableColumn<Bus, String> numberCol = new TableColumn<Bus, String>("Bus Number");
         numberCol.setCellValueFactory(
             data -> new SimpleStringProperty(data.getValue().getRegNumber()));
@@ -207,7 +191,6 @@ public class BusTrackerGUI extends Application {
         return new Scene(root, 700, 450);
     }
 
-    // Reload the table from the manager's ArrayList, then switch scenes
     private void showOutputForm() {
         refreshTable();
         primaryStage.setScene(outputScene);
@@ -217,7 +200,6 @@ public class BusTrackerGUI extends Application {
         table.setItems(FXCollections.observableArrayList(manager.getAllBuses()));
     }
 
-    // Ask for a registration number, then highlight that bus in the table
     private void handleSearch() {
         TextInputDialog dialog = new TextInputDialog();
         dialog.setTitle("Search Bus");
@@ -236,7 +218,6 @@ public class BusTrackerGUI extends Application {
         }
     }
 
-    // Update the location of the bus selected in the table
     private void handleUpdateLocation() {
         Bus selected = table.getSelectionModel().getSelectedItem();
         if (selected == null) {
@@ -260,7 +241,6 @@ public class BusTrackerGUI extends Application {
         }
     }
 
-    // Update the status of the bus selected in the table
     private void handleUpdateStatus() {
         Bus selected = table.getSelectionModel().getSelectedItem();
         if (selected == null) {
@@ -285,9 +265,7 @@ public class BusTrackerGUI extends Application {
         }
     }
 
-    // =====================================================
-    // FORM 3: ERROR FORM (small popup window with its own scene)
-    // =====================================================
+
     private void showError(String message) {
         Stage errorStage = new Stage();
         errorStage.setTitle("Error");

@@ -6,28 +6,19 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 
-/**
- * FileHandler reads and writes the buses.txt file.
- * Format: one bus per line, fields separated by |
- * Example: ABC-123|Ali Khan|03001234567|Lahore-Islamabad|Faisalabad|On Time
- */
 public class FileHandler {
 
     private File file;
 
-    // Constructor 1: choose the file name
     public FileHandler(String fileName) {
         file = new File(fileName);
     }
 
-    // Constructor 2 (overloaded): default file name
     public FileHandler() {
         this("buses.txt");
     }
 
-    // Writes ALL buses to the file (overwrites old content)
     public void saveBuses(ArrayList<Bus> buses) throws BusException {
-        // try-with-resources closes the writer automatically
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(file))) {
             for (Bus bus : buses) {
                 writer.write(bus.toFileString());
@@ -38,11 +29,9 @@ public class FileHandler {
         }
     }
 
-    // Reads all buses from the file and returns them in an ArrayList
     public ArrayList<Bus> loadBuses() throws BusException {
         ArrayList<Bus> buses = new ArrayList<Bus>();
 
-        // First run: file does not exist yet, so there is nothing to load
         if (!file.exists()) {
             return buses;
         }
@@ -54,7 +43,7 @@ public class FileHandler {
             while ((line = reader.readLine()) != null) {
                 lineNumber++;
                 if (line.trim().isEmpty()) {
-                    continue;   // skip blank lines
+                    continue;   
                 }
 
                 String[] parts = line.split("\\|");

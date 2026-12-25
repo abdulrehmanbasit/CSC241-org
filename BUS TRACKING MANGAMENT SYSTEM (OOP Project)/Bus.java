@@ -1,17 +1,11 @@
-/**
- * Bus stores the data of one bus.
- * It implements Trackable and HAS A Driver (association).
- */
 public class Bus implements Trackable {
 
-    // Encapsulation: private attributes
     private String regNumber;
-    private Driver driver;          // Association: a Bus has a Driver
+    private Driver driver;         
     private String route;
     private String currentLocation;
     private String status;
 
-    // Constructor 1: all details including status
     public Bus(String regNumber, Driver driver, String route,
                String currentLocation, String status) {
         this.regNumber = regNumber;
@@ -21,20 +15,17 @@ public class Bus implements Trackable {
         setStatusChecked(status);
     }
 
-    // Constructor 2 (overloaded): status is not given, so default is "On Time"
     public Bus(String regNumber, Driver driver, String route,
                String currentLocation) {
         this(regNumber, driver, route, currentLocation, "On Time");
     }
 
-    // Helper: only these three statuses are allowed
     public static boolean isValidStatus(String status) {
         return status.equals("On Time")
             || status.equals("Delayed")
             || status.equals("Arrived");
     }
 
-    // Private helper used by the constructor and updateStatus()
     private void setStatusChecked(String status) {
         if (status == null || !isValidStatus(status)) {
             throw new IllegalArgumentException(
@@ -43,7 +34,6 @@ public class Bus implements Trackable {
         this.status = status;
     }
 
-    // ----- Methods required by the Trackable interface -----
     @Override
     public void updateLocation(String newLocation) {
         if (newLocation == null || newLocation.trim().isEmpty()) {
@@ -67,7 +57,6 @@ public class Bus implements Trackable {
         return status;
     }
 
-    // ----- Getters and setters -----
     public String getRegNumber() {
         return regNumber;
     }
@@ -92,7 +81,6 @@ public class Bus implements Trackable {
         this.route = route;
     }
 
-    // Used by FileHandler in the next step: one line of text per bus
     public String toFileString() {
         return regNumber + "|" + driver.getName() + "|" + driver.getPhone()
              + "|" + route + "|" + currentLocation + "|" + status;

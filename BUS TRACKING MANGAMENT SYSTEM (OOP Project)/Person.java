@@ -1,20 +1,14 @@
-/**
- * Person is an abstract class. It holds data common to any person.
- * It cannot be instantiated directly: you must create a subclass (e.g. Driver).
- */
 public abstract class Person {
 
-    // Encapsulation: attributes are private
+    
     private String name;
     private String phone;
 
-    // Constructor
     public Person(String name, String phone) {
         this.name = name;
         this.phone = phone;
     }
 
-    // Getters and setters
     public String getName() {
         return name;
     }
@@ -31,7 +25,6 @@ public abstract class Person {
         this.phone = phone;
     }
 
-    // Abstract method: every subclass MUST provide its own version
     public abstract String getRole();
 
     @Override
